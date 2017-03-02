@@ -13,14 +13,14 @@
 
 * Total causal effects (longitudinal and point exposure)
 * Mediation effects (longitudinal and point exposure)
-** NDE
-** NIE
+  * NDE
+  * NIE
 * Stochastic interventions (longitudinal and point)
 * Variable Importance 
 * Optimal Treatment Effects 
-** resource constrained
-** Optimal Rule
-** Value under optimal rule (CV-TMLE)
+  * resource constrained
+  * Optimal Rule
+  * Value under optimal rule (CV-TMLE)
 * MSMs 
 * Continuous exposure
 
