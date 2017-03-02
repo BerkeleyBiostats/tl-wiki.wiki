@@ -4,7 +4,8 @@ Most of we do in Targeted Learning boils down to two basic tools: Super Learner,
 
 # Implementation Details
 
-We'll break this project into two main efforts, and detail the design of each separately.
+We'll break this project into smaller projects, and detail the design of each separately.
 
 * [[Super Learner | Super Learner Design]]
 * [[TMLE | TMLE Design]]
+* [[TMLE User Interface | TMLE-UI Design]]
