@@ -9,3 +9,4 @@ To ensure that the software we're developing is of a consistent quality, here ar
 * https://cran.r-project.org/web/packages/tidyverse/vignettes/manifesto.html
 * https://github.com/jtleek/rpackages
 * https://google.github.io/styleguide/Rguide.xml
+* http://r-pkgs.had.co.nz/
