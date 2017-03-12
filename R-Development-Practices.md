@@ -121,11 +121,11 @@ Testing is a rather straightforward task, but a very important one. Adding tests
 
 For unit tests I would suggest to create one test file for every single R file you have in your R directory. Furthermore, I would prepend test files with `test-`, so you can easily tell them apart from other files. So, if you would have an R file called `multiply.R`, you would also have an `test-multiply.R` file in the `/tests/testthat/` directory of your project. 
 
-For integration tests I would create separate test files, and prepend their names with an _i_ (`itest-<filename.R>`). It is a bit of inbound signalling, but it does help separating the integration tests from the unit tests.
+For integration tests I would create separate test files, and prepend their names with an _i_ (`itest-<filename.R>`). It is a bit of inbound signalling, but it does help separating the integration tests from the unit tests. **[CK: this won't work because with testthat test files need to begin with "test"]**
 
 In order to keep your tests and the results thereof legible, use the `context()` and `test_that` function with an understandable description. Whenever a test fails, it will give you an immediate idea of what went wrong and how you might be able to fix it.
 
-Lastly, it is generally not a good idea to include randomness in your tests. You want your tests to be deterministic, so you reduce the chance of flaky falling tests (even though you are setting a seed). If you need to use data in your test, you can use the `inst` directory for storing this data.
+Lastly, it is generally not a good idea to include randomness in your tests. You want your tests to be deterministic, so you reduce the chance of flaky falling tests (even though you are setting a seed). If you need to use data in your test, you can use the `inst` directory for storing this data. **[CK: is there a source for this? With a properly set seed a data simulation is perfectly deterministic. Of course when testing parallelization it can be more complex to get the seed correctly set.]**
 
 Continuous Integration
 ======================
