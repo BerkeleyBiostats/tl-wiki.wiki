@@ -4,6 +4,7 @@
 * [tmle](https://github.com/cran/tmle)
 * [ltmle](https://github.com/joshuaschwab/ltmle)
 * [stremr](https://github.com/osofr/stremr)
+* [tmlecte](https://github.com/lendle/tmlecte) - TMLE for conditional treatment effects
 
 # Planned Features
 
