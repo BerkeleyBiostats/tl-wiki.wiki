@@ -25,10 +25,6 @@
 
 # Design
 
-* Parallelize model fits where possible.
-* Minimize redundant data storage and object copying, by overhauling learners.
-* Don't store split fits by default. 
-
 ## Data structure
 
 Either a custom data object, like is used in [gridisl](https://github.com/osofr/gridisl/blob/master/R/DataStorageClass.R), or a data.table. Fit object should reference data object where necessary instead of creating a copy of it, as many learners currently do.
@@ -66,6 +62,9 @@ In `SuperLearner` screening is done as a preprocessing step for each CV-split be
 
 `gridisl` tackles grid search a bit differently. It relies on the internal cv of the `xgboost` and `h2o` libraries to select amongst hyper-parameters.
 
+### Model fits
+
+Parallelize across folds and model fits using nested foreach with `%:%` operator
 ### Internal CV
 
 `gridisl` offloads the cross-validation tasks onto the individual algorithms. Several algorithms support this, and their internal cross-validation is likely faster than is possible to implement in R. Therefore, if possible it might be good to add support for these algorithms.
