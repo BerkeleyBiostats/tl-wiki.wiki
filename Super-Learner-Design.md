@@ -35,17 +35,17 @@ A named list defining a SL to run against a data object, including the following
 
 * Folds
   * Possibly rename this to CV-scheme so it's not so tied to k-fold cross-validation.
-  * Might need support for more than two sets for a given "fold" (e.g. training, testing, validation). 
+  * Might need support for more than two sets for a given "fold" (e.g. training, testing, validation). This would be helpful for things like `CV.SuperLearner`
   * Can be generated from a fold vector where appropriate
 * Covariates - character vector of covariate column names
 * Outcomes - character indicating outcome column
 * obsWeights
-* Ids (maybe folds handles this)
+* id (maybe folds handles this)
 * SL.Library
   * screening functions
   * learner functions
   * hyper-parameter grids
-* Custom cv_fun (where appropriate)
+* Custom `cv_fun` (where appropriate)
 * Combination method (todo: define structure)
 * Other SL arguments (todo: list)
 
