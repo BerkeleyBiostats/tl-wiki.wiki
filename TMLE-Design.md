@@ -1,4 +1,3 @@
-# Vision
 # Existing Packages
 
 * [tmle](https://github.com/cran/tmle)
@@ -8,8 +7,16 @@
 
 # Planned Features
 
+## Minimum
 
-## Supported TMLE Types
+* Ability to define new parameter estimators
+  * Estimator comprised of estimation function, loss function, and sub-model
+* Arbitrary estimation strategies
+  * Iterative
+  * recursive
+  * weights vs clever covariate (these are probably just different sub-model options)
+
+## Nice-to-have
 
 ## Supported Parameters
 
@@ -28,3 +35,6 @@
 
 # Design
 
+## Data Structure
+## Algorithm
+#
