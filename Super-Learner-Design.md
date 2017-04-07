@@ -72,7 +72,7 @@ Parallelize across folds and model fits using nested foreach with `%:%` operator
 
 ### Internal CV
 
-`gridisl` offloads the cross-validation tasks onto the individual algorithms. Several algorithms support this, and their internal cross-validation is likely faster than is possible to implement in R. If possible, we should add support for this to `origami`.
+`gridisl` offloads the cross-validation tasks onto the individual algorithms. Several algorithms support this, and their internal cross-validation is likely faster than is possible to implement in R. If possible, we should add support for this to `origami`. I do think this limits us to V-fold cross-validation. 
 
 ### Custom SL
 
