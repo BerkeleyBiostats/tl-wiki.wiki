@@ -35,20 +35,22 @@ Either a custom data object, like is used in [gridisl](https://github.com/osofr/
 A named list defining a SL to run against a data object, including the following parameters:
 
 * Folds
-  * Possibly rename this to CV-scheme so it's not so tied to k-fold cross-validation.
-  * Might need support for more than two sets for a given "fold" (e.g. training, testing, validation). This would be helpful for things like `CV.SuperLearner`
+  * Possibly rename this to validation scheme so it's not so tied to k-fold cross-validation.
+  * Might need support for more than two sets for a given "fold" (e.g. training, testing, validation). This would be helpful for things like `CV.SuperLearner`. Or arbitrary levels of nested validation/stacking.
   * Can be generated from a fold vector where appropriate
 * Covariates - character vector of covariate column names
 * Outcomes - character indicating outcome column
-  * Maybe this is split specific for Super Learner with a nuisance parameter
+  * Maybe this is split-specific for Super Learner with a nuisance parameter
+* family - probability distribution of the outcome(s)
 * obsWeights
 * id (maybe folds handles this)
-* SL.Library
+* Library
   * screening functions
   * learner functions
   * hyper-parameter grids
 * Custom `cv_fun` (where appropriate)
-* Combination method (todo: define structure)
+* Combination method (meta-learner) (todo: define structure)
+  * May want to support a vector of meta-learners, which can be compared via external CV (CV.SuperLearner)
 * Other SL arguments (todo: list)
 
 
