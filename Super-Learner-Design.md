@@ -27,7 +27,8 @@
 
 ## Data structure
 
-Either a custom data object, like is used in [gridisl](https://github.com/osofr/gridisl/blob/master/R/DataStorageClass.R), or a data.table. Fit object should reference data object where necessary instead of creating a copy of it, as many learners currently do.
+### Data object
+Either a custom data object, like is used in [gridisl](https://github.com/osofr/gridisl/blob/master/R/DataStorageClass.R), or a data.table. Ideally, Super Learner fit object should reference this data object where necessary instead of creating a copy of it, as many learners currently do.
 
 ### SL specification
 
