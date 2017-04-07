@@ -39,6 +39,7 @@ A named list defining a SL to run against a data object, including the following
   * Can be generated from a fold vector where appropriate
 * Covariates - character vector of covariate column names
 * Outcomes - character indicating outcome column
+  * Maybe this is split specific for Super Learner with a nuisance parameter
 * obsWeights
 * id (maybe folds handles this)
 * SL.Library
