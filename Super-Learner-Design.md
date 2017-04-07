@@ -11,7 +11,7 @@
 
 * Learners with fast internal CV (e.g. h2o and xgboost)
 * Arbitrary fold schemes
-** create fold structure from fold indicator data column
+  * create fold structure from fold indicator data column
 * Split Specific Super Learner
 * Parallelize across folds (and maybe learners?)
 * Rewrite learners to minimize memory footprint
