@@ -63,7 +63,7 @@ In `SuperLearner` screening is done as a preprocessing step for each CV-split be
 
 ### Grid Search
 
-`SuperLearner` now has support for grid search over hyper-parameter space by generating a wrapper for each parameter combination. This is done using [`create.Learner`] (https://github.com/ecpolley/SuperLearner/blob/master/R/create.Learner.R). This defines new learner wrappers, possibly in a self-contained environment. This is because, by default, SuperLearner pulls the learners out of the calling environment.
+`SuperLearner` now has support for grid search over hyper-parameter space by generating a wrapper for each parameter combination. This is done using [`create.Learner`](https://github.com/ecpolley/SuperLearner/blob/master/R/create.Learner.R). This defines new learner wrappers, possibly in a self-contained environment. This is because, by default, SuperLearner pulls the learners out of the calling environment.
 
 `gridisl` tackles grid search a bit differently. It relies on the internal cv of the `xgboost` and `h2o` libraries to select amongst hyper-parameters.
 
