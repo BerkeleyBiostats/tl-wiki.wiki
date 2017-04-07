@@ -21,7 +21,7 @@
 * Arbitrary fold schemes
   * create fold structure from fold indicator data column
 * Use fast internal CV where supported (e.g. `h2o` and `xgboost`)
-
+* Multinomial+Multivariate SL
 
 # Design
 
