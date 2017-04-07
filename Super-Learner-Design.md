@@ -22,6 +22,6 @@
 
 ## Data structure
 
-Either a custom data object, like is used in [stremr | https://github.com/osofr/stremr/blob/master/R/DataStorageClass.R], or a data.table. Fit object should reference data object where necessary instead of creating a copy of it, as many learners currently do.
+Either a custom data object, like is used in [stremr](https://github.com/osofr/stremr/blob/master/R/DataStorageClass.R), or a data.table. Fit object should reference data object where necessary instead of creating a copy of it, as many learners currently do.
 
 ## Algorithm
