@@ -9,7 +9,19 @@
 
 # Planned Features
 
-* Support for learners with internal CV
+* Learners with internal CV
+* Arbitrary fold schemes
+** create fold structure from fold indicator data column
+* Split Specific Super Learner
+* Parallelize across folds (and maybe learners?)
+* Rewrite learners to minimize memory footprint
+* Screening algorithms
+
 
 # Design
 
+## Data structure
+
+Either a custom data object, like is used in [stremr | https://github.com/osofr/stremr/blob/master/R/DataStorageClass.R], or a data.table. Fit object should reference data object where necessary instead of creating a copy of it, as many learners currently do.
+
+## Algorithm
