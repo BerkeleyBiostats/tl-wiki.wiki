@@ -42,8 +42,9 @@ A named list defining a SL to run against a data object, including the following
 * obsWeights
 * Ids (maybe folds handles this)
 * SL.Library
-  * environment of wrapper functions
-  * environment of screening functions
+  * screening functions
+  * learner functions
+  * hyper-parameter grids
 * Custom cv_fun (where appropriate)
 * Combination method (todo: define structure)
 * Other SL arguments (todo: list)
@@ -54,7 +55,7 @@ A named list defining a SL to run against a data object, including the following
 
 ### Screening
 
-In `SuperLearner` screening is done as a preprocessing step for each CV-split before the library algorithms are fit. Screening algorithms return a logical vector indicating which covariates were selected. The results of these algorithms can then be combined with each learner, so that each entry in SL.library represents a combination of a screening algorithm and underlying learner. It should be easy enough to re-implement this in `origami`.
+In `SuperLearner` screening is done as a preprocessing step for each CV-split before the library algorithms are fit. Screening algorithms return a logical vector indicating which covariates were selected. The results of these algorithms can then be combined with each learner, so that each entry in SL.library represents a combination of a screening algorithm and underlying learner. The same screening algorithm can be used for multiple learners, but is only fit once. It should be easy enough to re-implement this in `origami`.
 
 ### Grid Search
 
@@ -62,12 +63,15 @@ In `SuperLearner` screening is done as a preprocessing step for each CV-split be
 
 `gridisl` tackles grid search a bit differently. It relies on the internal cv of the `xgboost` and `h2o` libraries to select amongst hyper-parameters.
 
+It should be easy enough to reimplement the `SuperLearner` style of grid search, but ideally this would be accomplished without the need to generate multiple learner functions.
+
 ### Model fits
 
 Parallelize across folds and model fits using nested foreach with `%:%` operator
+
 ### Internal CV
 
-`gridisl` offloads the cross-validation tasks onto the individual algorithms. Several algorithms support this, and their internal cross-validation is likely faster than is possible to implement in R. Therefore, if possible it might be good to add support for these algorithms.
+`gridisl` offloads the cross-validation tasks onto the individual algorithms. Several algorithms support this, and their internal cross-validation is likely faster than is possible to implement in R. If possible, we should add support for this to `origami`.
 
 ### Custom SL
 
