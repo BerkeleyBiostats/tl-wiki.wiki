@@ -17,7 +17,8 @@
 
 
 ## Nice-to-haves
-* Rewrite learners to minimize memory footprint
+* Rewrite glm learners to minimize memory footprint (extract and save coefficients, discard everything else from glm fit, as implemented here: https://github.com/osofr/stremr/blob/master/R/SDR_updaters.R#L41-L78 and here: https://github.com/osofr/gridisl/blob/master/R/ModelGLMsClass.R#L11-L138)
+* Rewrite learners to minimize memory footprint for other commonly used algorithms
 * Arbitrary fold schemes
   * create fold structure from fold indicator data column
 * Use fast internal CV where supported (e.g. `h2o` and `xgboost`)
@@ -81,6 +82,6 @@ Parallelize across folds and model fits using nested foreach with `%:%` operator
 
 Currently it's possible to modify the internal cross-validation algorithm by passing a custom `cv_fun` to `origami_SuperLearner`. This feature isn't well documented, so a vignette would help users understand how to implement this functionality for their purposes.
 
-### Metalearner
+### Metalearner (*OS:not sure you want to get into customizable meta-learners, might want to put it into nice-to-haves*)
 
 The metalearner fit is currently based on `method`s as defined in the `SuperLearner` package. Further abstraction here might improve the generality of the package.
