@@ -1,0 +1,1 @@
+A place to catalogue various practical findings related to the application of Super Learner and TMLE. Things like which sub-models (clever covariate vs weights) work best in practice.
