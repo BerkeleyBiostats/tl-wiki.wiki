@@ -35,7 +35,7 @@
 
 # Design
 
-As much as possible, recycle model fits that are common across parameters
+As much as possible, recycle model fits that are common across parameters. Borrow code for stremr for recursive model fits.
 
 ## Data Structure
 
