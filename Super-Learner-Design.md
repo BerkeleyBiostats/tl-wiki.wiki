@@ -82,6 +82,6 @@ Parallelize across folds and model fits using nested foreach with `%:%` operator
 
 Currently it's possible to modify the internal cross-validation algorithm by passing a custom `cv_fun` to `origami_SuperLearner`. This feature isn't well documented, so a vignette would help users understand how to implement this functionality for their purposes.
 
-### Metalearner (*OS:not sure you want to get into customizable meta-learners, might want to put it into nice-to-haves*)
+### Metalearner
 
-The metalearner fit is currently based on `method`s as defined in the `SuperLearner` package. Further abstraction here might improve the generality of the package.
+The metalearner fit is currently based on `method`s as defined in the `SuperLearner` package. Time permitting, we can allow the user to define new methods or abstract the method code further, improving the generality of the package.
