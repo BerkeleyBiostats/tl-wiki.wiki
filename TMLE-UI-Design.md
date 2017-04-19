@@ -8,6 +8,16 @@ Currently each TMLE package has its own user interface.
 
 # Planned Features
 
+* Preprocessing code to handle things like missing variables. Some of this can be borrowed from `varImpact`
+* Ability to specify `npsem` object specifying the relationship between the variables and the role of each variable (covariate/treatment/censoring/outcome).
 
 # Design
 
+## Data Structure
+`npsem` object Each node will be a list with node_name, node_type, and parents.
+* outcome mechanism
+* treatment mechanism
+* censoring mechanism
+For now we require these to be structured such that the adjustment set is obvious, going forward we might be able to extract it from the DAG directly and provide feedback for things like identifiability for mediation parameters.
+
+## Algorithm
