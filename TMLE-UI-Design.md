@@ -4,7 +4,7 @@ A user-friendly interface to TMLE that reduces the amount of knowledge of the in
 
 # Existing Packages
 
-Currently each TMLE package has its own user interface.
+Currently each TMLE package has its own user interface. `varImpact` goes a long way to automating the process of estimating TMLE parameters on data with minimal intervention on the user's part, and so serves as a good template of the kind of user-friendliness we want here.
 
 # Planned Features
 
@@ -14,7 +14,7 @@ Currently each TMLE package has its own user interface.
 # Design
 
 ## Data Structure
-`npsem` object Each node will be a list with node_name, node_type, and parents.
+`npsem` object. Each node will be a list with node_name, node_type, and parents.
 * outcome mechanism
 * treatment mechanism
 * censoring mechanism
