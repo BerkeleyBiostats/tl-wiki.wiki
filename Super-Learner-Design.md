@@ -70,6 +70,9 @@ In `SuperLearner` screening is done as a preprocessing step for each CV-split be
 
 It should be easy enough to reimplement the `SuperLearner` style of grid search, but ideally this would be accomplished without the need to generate multiple learner functions.
 
+### Default Library
+We should have a default library that makes a good tradeoff between speed and a wide variety of models.
+
 ### Model fits
 
 Parallelize across folds and model fits using nested foreach with `%:%` operator
