@@ -38,6 +38,25 @@
 As much as possible, recycle model fits that are common across parameters
 
 ## Data Structure
+
+A `parameter` specification object, containing all the details about how a parameter should be fit including:
+* Functions that can be applied to the `tmledata` object described below which specify
+  * A parameter definition
+  * Clever covariate(s)
+  * Influence curve
+* A sub-model and loss function
+* a treatment rule or stochastic treatment distribution (functions of the covariates, where appropriate)
+
+A `tmledata` object containing:
+* the observed data
+* initial estimates (where appropriate) for 
+  * outcome mechanism
+  * treatment mechanism
+  * censoring mechanism
+This will be in long format for L-TMLE.
+
+A list of `nodes` indicating which variables are covariates, treatments, censoring, and outcome.
+
 ## Algorithm
 # CV-TMLE
 
