@@ -15,6 +15,7 @@
   * Iterative
   * recursive
   * weights vs clever covariate (these are probably just different sub-model options)
+* deterministic Q and g function
 
 ## Nice-to-have
 
