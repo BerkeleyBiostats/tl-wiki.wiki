@@ -63,4 +63,7 @@ A list of `nodes` indicating which variables are covariates, treatments, censori
 
 Should be the default
 
-# One terrible thing in ltmle is the fact it automatically selects binomial family for the learners and therefore for continuous outcomes, the default Rpart, RandomForest, svm and glmnet get very strange results.  It probably screws up a lot of algorithms there.  Most algorithms for continous outcomes use squared error objectives I think
+# LTMLE probs
+One terrible thing in ltmle is the fact it automatically selects binomial family for the learners and therefore for continuous outcomes, the default Rpart, RandomForest, svm and glmnet get very strange results.  It probably screws up a lot of algorithms there.  Most algorithms for continous outcomes use squared error objectives I think
+
+
