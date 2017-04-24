@@ -21,3 +21,5 @@ Currently each TMLE package has its own user interface. `varImpact` goes a long 
 For now we require these to be structured such that the adjustment set is obvious, going forward we might be able to extract it from the DAG directly and provide feedback for things like identifiability for mediation parameters.
 
 ## Algorithm
+
+There's not much of an algorithm here, mostly it will take user-friendly inputs and provide sensible defaults to the tmle package that we're developing. One trick will be to make this user friendly while allowing power users to use all the functionality of the tmle package. It's possible we can direct such users to just call the tmle package directly.
