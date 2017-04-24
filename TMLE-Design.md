@@ -36,7 +36,7 @@
 
 # Design
 
-As much as possible, recycle model fits that are common across parameters. Borrow code for stremr for recursive model fits.
+As much as possible, recycle model fits that are common across parameters. Adapt `stremr` code to work with origami, add additional features described above. 
 
 ## Data Structure
 
@@ -59,11 +59,16 @@ This will be in long format for L-TMLE.
 A list of `nodes` indicating which variables are covariates, treatments, censoring, and outcome.
 
 ## Algorithm
-# CV-TMLE
 
-Should be the default
+### Choice of loss function
 
-# LTMLE probs
-One terrible thing in ltmle is the fact it automatically selects binomial family for the learners and therefore for continuous outcomes, the default Rpart, RandomForest, svm and glmnet get very strange results.  It probably screws up a lot of algorithms there.  Most algorithms for continous outcomes use squared error objectives I think
+We should use negative (quasi)-binomial log likelihood loss by default, but other losses can be supported via the specification of sub-model and loss function as is currently done in `gentmle2`. Where possible the SuperLearner loss function for Q should match the TMLE loss function.
 
 
+### Bounded continuous parameters
+
+Currently there is strange behavior when we bound continuous outcomes between 0 and 1 and then use the binomial family for SuperLearner. Some algorithms (e.g.  Rpart, RandomForest, and svm) are expecting truly binary data and behave strangely when given quasi-binomial data. We need to resolve this, likely by using the regression behavior for these learners in the case of quasibinomial models.
+
+### CV-TMLE
+
+We can use SplitSpecific CV-TMLE by default, as it doesn't increase computational burden over standard TMLE, but results are more robust. We should provide an option to run standard TMLE, as it will still be useful (e.g. for simulation).
