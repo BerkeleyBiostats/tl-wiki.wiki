@@ -60,6 +60,8 @@ A list of `nodes` indicating which variables are covariates, treatments, censori
 
 ## Algorithm
 
+We'll port the bulk of the core stremr functionality into a new package, and then develop the additional features on top of that. stremr gets us l-tmle with a range of parameter types on long form data. From there, we'll add support for origami, so that we can do split-specific SuperLearning. Additionally, we'll add gentmle-style support for parameter definitions. 
+
 ### Choice of loss function
 
 We should use negative (quasi)-binomial log likelihood loss by default, but other losses can be supported via the specification of sub-model and loss function as is currently done in `gentmle2`. Where possible the SuperLearner loss function for Q should match the TMLE loss function.
