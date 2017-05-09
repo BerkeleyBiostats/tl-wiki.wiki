@@ -10,12 +10,15 @@
 ## Minimum
 
 * Ability to define new parameter estimators
-  * Estimator comprised of estimation function, loss function, and sub-model
+  * Estimator comprised of loss function, sub-model, and the parameter map as a function of the nuisance parameters (Q and g) to define the substitution procedure. 
+
 * Arbitrary estimation strategies
   * Iterative
   * recursive
   * weights vs clever covariate (these are probably just different sub-model options)
 * deterministic Q and g function
+* obsWeights (either prespecified weights or functions, or a function of the nuisance parameters to be fitted). Weights can be used in fitting target parameter, and also for assessing variance estimates. 
+* Clustered variance estimate (specify independent units)
 
 ## Nice-to-have
 
@@ -46,7 +49,9 @@ A `parameter` specification object, containing all the details about how a param
   * Clever covariate(s)
   * Influence curve
 * A sub-model and loss function
-* a treatment rule or stochastic treatment distribution (functions of the covariates, where appropriate)
+* a treatment rule or stochastic treatment distribution (functions of the covariates, where appropriate)  If MSM, then also specify MSM model. 
+* Observations weights (same comments as above)
+
 
 A `tmledata` object containing:
 * the observed data
