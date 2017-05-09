@@ -4,7 +4,7 @@
 * [origami](https://github.com/jeremyrcoyle/origami)
 * [onlinesl](https://github.com/benkeser/onlinesl)
 * [subsemble](https://github.com/ledell/subsemble)
-
+* [casecontrolSL](https://www.stat.berkeley.edu/~ledell/R/casecontrolSL.pdf)
 # Planned Features
 
 ## Minimum Features
@@ -14,7 +14,8 @@
 * Parallelize across folds (and maybe learners?)
 * Screening algorithms
 * Grid parameter search
-
+* obsWeights and ids
+* casecontrolSL
 
 ## Nice-to-haves
 * Rewrite glm learners to minimize memory footprint (extract and save coefficients, discard everything else from glm fit, as implemented here: https://github.com/osofr/stremr/blob/master/R/SDR_updaters.R#L41-L78 and here: https://github.com/osofr/gridisl/blob/master/R/ModelGLMsClass.R#L11-L138)
@@ -23,6 +24,7 @@
   * create fold structure from fold indicator data column
 * Use fast internal CV where supported (e.g. `h2o` and `xgboost`)
 * Multinomial+Multivariate SL
+* Super Learner for general (non regression) model selection problems
 
 # Design
 
@@ -38,9 +40,9 @@ A named list defining a SL to run against a data object, including the following
 * Folds
   * Possibly rename this to validation scheme so it's not so tied to k-fold cross-validation.
   * Might need support for more than two sets for a given "fold" (e.g. training, testing, validation). This would be helpful for things like `CV.SuperLearner`. Or arbitrary levels of nested validation/stacking.
-  * Can be generated from a fold vector where appropriate
-* Covariates - character vector of covariate column names
-* Outcomes - character indicating outcome column
+  * Fold structure created by indicators 
+* Covariates - character (or index) vector of covariate column names
+* Outcomes - character (or index) indicating outcome column
   * Maybe this is split-specific for Super Learner with a nuisance parameter
 * family - probability distribution of the outcome(s)
 * obsWeights
