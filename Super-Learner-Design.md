@@ -55,7 +55,7 @@ A named list defining a SL to run against a data object, including the following
 * Combination method (meta-learner) (todo: define structure)
   * May want to support a vector of meta-learners, which can be compared via external CV (CV.SuperLearner)
 * Other SL arguments (todo: list)
-
+* decouple metalearner model and loss function, estimate parameters with arbitrary loss functions using optimize
 
 
 ## Algorithm
