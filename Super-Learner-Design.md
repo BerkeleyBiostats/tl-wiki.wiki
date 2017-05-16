@@ -55,6 +55,8 @@ A named list defining a SL to run against a data object, including the following
 * Combination method (meta-learner) (todo: define structure)
   * May want to support a vector of meta-learners, which can be compared via external CV (CV.SuperLearner)
 * Loss function decoupled from metalearner model. We can estimate parameters with arbitrary loss functions using optimize.
+* Indicator of whether to store fold-specific learner fits (default: FALSE)
+* Indicator of whether to refit learners on full dataset after metalearner fit (default: TRUE)
 * Other SL arguments (todo: list)
 
 
