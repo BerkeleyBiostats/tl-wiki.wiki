@@ -16,6 +16,7 @@
 * Grid parameter search
 * obsWeights and ids
 * casecontrolSL
+* Support for forced stratification/interaction terms to pick up effect modification.
 
 ## Nice-to-haves
 * Rewrite glm learners to minimize memory footprint (extract and save coefficients, discard everything else from glm fit, as implemented here: https://github.com/osofr/stremr/blob/master/R/SDR_updaters.R#L41-L78 and here: https://github.com/osofr/gridisl/blob/master/R/ModelGLMsClass.R#L11-L138)
@@ -35,10 +36,9 @@ Either a custom data object, like is used in [gridisl](https://github.com/osofr/
 
 ### SL specification
 
-A named list defining a SL to run against a data object, including the following parameters:
+A named list defining a SL to run against a data object, including the following parameters. These largely match the current SuperLearner arguments, but there are some changes that will break backwards compatibility (e.g. how folds are specified). We should discuss the implications of this.
 
-* Folds
-  * Possibly rename this to validation scheme so it's not so tied to k-fold cross-validation.
+* Validation scheme (fold structure)
   * Might need support for more than two sets for a given "fold" (e.g. training, testing, validation). This would be helpful for things like `CV.SuperLearner`. Or arbitrary levels of nested validation/stacking.
   * Fold structure created by indicators 
 * Covariates - character (or index) vector of covariate column names
@@ -46,7 +46,7 @@ A named list defining a SL to run against a data object, including the following
   * Maybe this is split-specific for Super Learner with a nuisance parameter
 * family - probability distribution of the outcome(s)
 * obsWeights
-* id (maybe folds handles this)
+* id (e.g. for algorithms that do internal cross validation)
 * Library
   * screening functions
   * learner functions
@@ -54,26 +54,25 @@ A named list defining a SL to run against a data object, including the following
 * Custom `cv_fun` (where appropriate)
 * Combination method (meta-learner) (todo: define structure)
   * May want to support a vector of meta-learners, which can be compared via external CV (CV.SuperLearner)
+* Loss function decoupled from metalearner model. We can estimate parameters with arbitrary loss functions using optimize.
 * Other SL arguments (todo: list)
-* decouple metalearner model and loss function, estimate parameters with arbitrary loss functions using optimize
+
 
 
 ## Algorithm
 
 ### Screening
 
-In `SuperLearner` screening is done as a preprocessing step for each CV-split before the library algorithms are fit. Screening algorithms return a logical vector indicating which covariates were selected. The results of these algorithms can then be combined with each learner, so that each entry in SL.library represents a combination of a screening algorithm and underlying learner. The same screening algorithm can be used for multiple learners, but is only fit once. It should be easy enough to re-implement this in `origami`.
+In `SuperLearner` screening is done as a preprocessing step for each CV-split before the library algorithms are fit. Screening algorithms return a logical vector indicating which covariates were selected. The results of these algorithms can then be combined with each learner, so that each entry in SL.library represents a combination of a screening algorithm and underlying learner. The same screening algorithm can be used for multiple learners, but it is only fit once. We'll preserve this functionality when we reimplement `SuperLearner` using origami functions.
 
 ### Grid Search
 
 `SuperLearner` now has support for grid search over hyper-parameter space by generating a wrapper for each parameter combination. This is done using [`create.Learner`](https://github.com/ecpolley/SuperLearner/blob/master/R/create.Learner.R). This defines new learner wrappers, possibly in a self-contained environment. This is because, by default, SuperLearner pulls the learners out of the calling environment.
 
-`gridisl` tackles grid search a bit differently. It relies on the internal cv of the `xgboost` and `h2o` libraries to select amongst hyper-parameters.
-
-It should be easy enough to reimplement the `SuperLearner` style of grid search, but ideally this would be accomplished without the need to generate multiple learner functions.
+`gridisl` tackles grid search a bit differently. It relies on the internal cv of the `xgboost` and `h2o` libraries to select amongst hyper-parameters. We can stick with the SuperLearner approach for now.
 
 ### Default Library
-We should have a default library that makes a good tradeoff between speed and a wide variety of models.
+We should have a default library that makes a good tradeoff between speed and a wide variety of models. We can use the library from https://github.com/ck37/atlantic-causal-2017 as a good starting point.
 
 ### Model fits
 
@@ -81,12 +80,12 @@ Parallelize across folds and model fits using nested foreach with `%:%` operator
 
 ### Internal CV
 
-`gridisl` offloads the cross-validation tasks onto the individual algorithms. Several algorithms support this, and their internal cross-validation is likely faster than is possible to implement in R. If possible, we should add support for this to `origami`. I do think this limits us to V-fold cross-validation. 
+`gridisl` offloads the cross-validation tasks onto the individual algorithms. Several algorithms support this, and their internal cross-validation is likely faster than is possible to implement in R. If possible, we should add support for this to `SuperLearner`. Support for this will be limited to V-fold cross-validation. 
 
 ### Custom SL
 
-Currently it's possible to modify the internal cross-validation algorithm by passing a custom `cv_fun` to `origami_SuperLearner`. This feature isn't well documented, so a vignette would help users understand how to implement this functionality for their purposes.
+Currently it's possible to modify the internal cross-validation algorithm by passing a custom `cv_fun` to `origami_SuperLearner`. This feature isn't well documented, so a vignette would help users understand how to implement this functionality for their purposes. We'll port this functionality to `SuperLearner` when we reimplement the CV routine there.
 
 ### Metalearner
 
-The metalearner fit is currently based on `method`s as defined in the `SuperLearner` package. Time permitting, we can allow the user to define new methods or abstract the method code further, improving the generality of the package.
+The metalearner fit is currently based on `method`s as defined in the `SuperLearner` package. Ideally we'd split these into metalearner models and loss functions since these don't necessarily need to be paired.
