@@ -80,6 +80,8 @@ We should use negative (quasi)-binomial log likelihood loss by default, but othe
 
 Currently there is strange behavior when we bound continuous outcomes between 0 and 1 and then use the binomial family for SuperLearner. Some algorithms (e.g.  Rpart, RandomForest, and svm) are expecting truly binary data and behave strangely when given quasi-binomial data. We need to resolve this, likely by using the regression behavior for these learners in the case of quasibinomial models.
 
+[**CK**: this is a misunderstanding of the family argument to SuperLearner, as has been discussed. Binomial just means binary classification, so yes "gaussian" (i.e. regression) needs to be used. Recommend removing this item.]
+
 ### CV-TMLE
 
 We can use SplitSpecific CV-TMLE by default, as it doesn't increase computational burden over standard TMLE, but results are more robust. We should provide an option to run standard TMLE, as it will still be useful (e.g. for simulation).
