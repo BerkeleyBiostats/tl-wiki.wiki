@@ -24,6 +24,8 @@
 
 ## Nice-to-have
 
+* Collaborative TMLE algorithm
+
 ## Supported Parameters
 
 * Total causal effects (longitudinal and point exposure)
