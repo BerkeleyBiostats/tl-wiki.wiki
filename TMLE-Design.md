@@ -5,6 +5,7 @@
 * [stremr](https://github.com/osofr/stremr)
 * [tmlecte](https://github.com/lendle/tmlecte) - TMLE for conditional treatment effects
 * [TargetedLearning.jl](https://lendle.github.io/TargetedLearning.jl/) and [ctmle.jl](https://github.com/jucheng1992/ctmlejl)
+* [ctmle](https://www.stat.berkeley.edu/~laan/Software/tmle/ctmle_0.5.3.R)
 
 # Planned Features
 
