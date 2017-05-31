@@ -5,6 +5,9 @@
 * [onlinesl](https://github.com/benkeser/onlinesl)
 * [subsemble](https://github.com/ledell/subsemble)
 * [casecontrolSL](https://www.stat.berkeley.edu/~ledell/R/casecontrolSL.pdf)
+* [growthCurveSL](https://github.com/osofr/growthcurveSL)
+* [OnlineSuperLearner](https://github.com/frbl/OnlineSuperLearner)
+
 # Planned Features
 
 ## Minimum Features
