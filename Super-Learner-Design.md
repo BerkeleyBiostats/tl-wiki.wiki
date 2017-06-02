@@ -16,7 +16,7 @@
   * support for split average instead of refit
 * Parallelize across folds (and maybe learners?)
 * Screening algorithms
-* Grid parameter search
+
 * obsWeights and ids
 * casecontrolSL
 * Support for forced stratification/interaction terms to pick up effect modification.
