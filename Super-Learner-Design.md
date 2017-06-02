@@ -20,6 +20,7 @@
 * obsWeights and ids
 * casecontrolSL
 * Support for forced stratification/interaction terms to pick up effect modification.
+* Add new learners to already fit library
 
 ## Nice-to-haves
 * Rewrite glm learners to minimize memory footprint (extract and save coefficients, discard everything else from glm fit, as implemented here: https://github.com/osofr/stremr/blob/master/R/SDR_updaters.R#L41-L78 and here: https://github.com/osofr/gridisl/blob/master/R/ModelGLMsClass.R#L11-L138)
