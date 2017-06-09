@@ -63,7 +63,41 @@ A named list defining a SL to run against a data object, including the following
 * Indicator of whether to refit learners on full dataset after metalearner fit (default: TRUE)
 * Other SL arguments (todo: list)
 
-
+**Y**
+Current: The outcome in the training data set. Must be a numeric vector.
+New: Unchanged
+*  **X**
+  *  Current: The predictor variables in the training data set, usually a data.frame.
+New: Unchanged
+  *  *  **newX**
+  *  Current: The predictor variables in the validation data set. The structure should match X. If missing, uses X for newX.
+New: Unchanged
+  *  *  **SL.library**
+  *  Current: Either a character vector of prediction algorithms or a list containing character vectors. See details below for examples on the structure. A list of functions included in the SuperLearner package can be found with `listWrappers()`.New: Unchanged
+  *  *  **verbose**
+  *  Current: logical; TRUE for printing progress during the computation (helpful for debugging).
+New: Unchanged
+  *  *  **family**
+  *  Current: Currently allows `gaussian` or `binomial` to describe the error distribution. Link function information will be ignored and should be contained in the method argument below.
+  *  New: Unchanged
+*  **method**
+  *  Current: A list (or a function to create a list) containing details on estimating the coefficients for the super learner and the model to combine the individual algorithms in the library. See `?method.template` for details.  Currently, the built in options are either "method.NNLS" (the default),   *  "method.NNLS2", "method.NNloglik", "method.CC_LS", "method.CC_nloglik", or "method.AUC".  NNLS and NNLS2 are non-negative least squares based on the Lawson-Hanson algorithm and the dual method of Goldfarb and Idnani, respectively.  NNLS and NNLS2 will work for both gaussian and binomial outcomes.  NNloglik is a non-negative binomial likelihood maximization using the BFGS quasi-Newton optimization method. NN* methods are normalized so weights sum to one. CC_LS uses Goldfarb and Idnani's quadratic programming algorithm to calculate the best convex combination of weights to minimize the squared error loss. CC_nloglik calculates the convex combination of weights that minimize the negative binomial log likelihood on the logistic scale using the sequential quadratic programming algorithm.  AUC, which only works for binary outcomes, uses the Nelder-Mead method via the optim function to minimize rank loss (equivalent to maximizing AUC).
+New: Unchanged
+*  **id**
+  *  Current: Optional cluster identification variable. For the cross-validation splits, `id` forces observations in the same cluster to be in the same validation fold. `id` is passed to the prediction and screening algorithms in SL.library, but be sure to check the individual wrappers as many of them   *  ignore the information.
+New: Unchanged
+*  **obsWeights**
+  *  Current: Optional observation weights variable. As with `id` above, `obsWeights` is passed to the prediction and screening algorithms, but many of the built in wrappers ignore (or can't use) the information. If you are using observation weights, make sure the library you specify uses the information.
+  *  New: Unchanged
+*  **control**
+  *  Current: A list of parameters to control the estimation process. Parameters include `saveFitLibrary` and `trimLogit`. See `\link{SuperLearner.control`` for details.
+  *  New: Unchanged
+*  **cvControl**
+  *  Current: A list of parameters to control the cross-validation process. Parameters include `V`, `stratifyCV`, `shuffle` and `validRows`. See `SuperLearner.CV.control` for details.
+  *  New: Unchanged
+*  **env**
+  *  Current: Environment containing the learner functions. Defaults to the calling environment.
+  *  New: Unchanged 
 
 ## Algorithm
 
