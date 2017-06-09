@@ -16,7 +16,6 @@
   * support for split average instead of refit
 * Parallelize across folds (and maybe learners?)
 * Screening algorithms
-
 * obsWeights and ids
 * casecontrolSL
 * Support for forced stratification/interaction terms to pick up effect modification.
@@ -89,6 +88,8 @@ Either a custom data object, like is used in [gridisl](https://github.com/osofr/
 *  **metaLearner**: takes a matrix of predicted values and a coefficient vector (or whatever is needed for the combination) and generates the combined prediction Error if both this and `method` are specified.
 * **folds**: An origami fold vector (each fold is a list with `training`, `validation`, and `fold_index`. Error if both this and `cvControl` are specified.
 * **cvFun**: A custom function to control what is done for each CV fold. This is useful, for example, to generate Y in the case of a splitSpecific SL.
+* **origamiControl**: Argument to origami to control how CV is done. This, for example, would be used to specify the details of the parallelization if desired.
+* **outcomeBounds**: Restricts the outcome to be between known bounds. For now this will be done as a post-processing step on the predictions of each learner.
 
 ## Algorithm
 
@@ -107,7 +108,7 @@ We should have a default library that makes a good tradeoff between speed and a 
 
 ### Model fits
 
-Parallelize across folds and model fits using nested foreach with `%:%` operator
+Parallelize across folds, screening algorithm, and model fits using nested foreach with `%:%` operator
 
 ### Internal CV
 
