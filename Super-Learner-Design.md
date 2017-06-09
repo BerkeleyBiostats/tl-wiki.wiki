@@ -63,11 +63,11 @@ A named list defining a SL to run against a data object, including the following
 * Indicator of whether to refit learners on full dataset after metalearner fit (default: TRUE)
 * Other SL arguments (todo: list)
 
-## Function Arguments
+### Function Arguments
 
 *  **Y**
-  *  Current: The outcome in the training data set. Must be a numeric vector.
-  *  New: Unchanged
+    *  Current: The outcome in the training data set. Must be a numeric vector.
+    *  New: Unchanged
 *  **X**
   *  Current: The predictor variables in the training data set, usually a data.frame.
   *  New: Unchanged
