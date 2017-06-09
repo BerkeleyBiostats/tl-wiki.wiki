@@ -38,40 +38,15 @@
 ### Data object
 Either a custom data object, like is used in [gridisl](https://github.com/osofr/gridisl/blob/master/R/DataStorageClass.R), or a data.table. Ideally, Super Learner fit object should reference this data object where necessary instead of creating a copy of it, as many learners currently do.
 
-### SL specification
-
-A named list defining a SL to run against a data object, including the following parameters. These largely match the current SuperLearner arguments, but there are some changes that will break backwards compatibility (e.g. how folds are specified). We should discuss the implications of this.
-
-* Validation scheme (fold structure)
-  * Might need support for more than two sets for a given "fold" (e.g. training, testing, validation). This would be helpful for things like `CV.SuperLearner`. Or arbitrary levels of nested validation/stacking.
-  * Fold structure created by indicators 
-* Covariates - character (or index) vector of covariate column names
-* Outcomes - character (or index) indicating outcome column
-  * Maybe this is split-specific for Super Learner with a nuisance parameter
-* family - probability distribution of the outcome(s)
-* obsWeights
-* id (e.g. for algorithms that do internal cross validation)
-* Library
-  * screening functions
-  * learner functions
-  * hyper-parameter grids
-* Custom `cv_fun` (where appropriate)
-* Combination method (meta-learner) (todo: define structure)
-  * May want to support a vector of meta-learners, which can be compared via external CV (CV.SuperLearner)
-* Loss function decoupled from metalearner model. We can estimate parameters with arbitrary loss functions using optimize.
-* Indicator of whether to store fold-specific learner fits (default: FALSE)
-* Indicator of whether to refit learners on full dataset after metalearner fit (default: TRUE)
-* Other SL arguments (todo: list)
-
 ### Function Arguments
 
 **Current SL arguments**
 *  **Y**
     *  Current: The outcome in the training data set. Must be a numeric vector.
-    *  New: Unchanged. If the outcome is multinomial or multivariate, this will be a matrix.
+    *  New: **Deprecated**. Prefer `data` object and specification of which column is the outcome. If specified, a data.table is constructed using this and other arguments.
 *  **X**
     *  Current: The predictor variables in the training data set, usually a data.frame.
-    *  New: Preferably a data.table. If not, attempt to coerce to a data.table
+    *  New:  **Deprecated**. Prefer `data` object and specification of which columns are the covariates. If specified, a data.table is constructed using this and other arguments.
 *  **newX**
     *  Current: The predictor variables in the validation data set. The structure should match X. If missing, uses X for newX.
     *  New: Unchanged
@@ -83,32 +58,37 @@ A named list defining a SL to run against a data object, including the following
     *  New: Unchanged
 *  **family**
     *  Current: Currently allows `gaussian` or `binomial` to describe the error distribution. Link function information will be ignored and should be contained in the method argument below.
-    *  New: Deprecated. `fitType` now preferred way of specifying classification or regression. If used, `gaussian` implies `fitType='regression` and `binomial` implies `fit_type=classification`.
+    *  New: **Deprecated**. `fitType` now preferred way of specifying classification or regression. If used, `gaussian` implies `fitType='regression` and `binomial` implies `fit_type=classification`.
 *  **method**
     *  Current: A list (or a function to create a list) containing details on estimating the coefficients for the super learner and the model to combine the individual algorithms in the library. See `?method.template` for details.  Currently, the built in options are either "method.NNLS" (the default),     *  "method.NNLS2", "method.NNloglik", "method.CC_LS", "method.CC_nloglik", or "method.AUC".  NNLS and NNLS2 are non-negative least squares based on the Lawson-Hanson algorithm and the dual method of Goldfarb and Idnani, respectively.  NNLS and NNLS2 will work for both gaussian and binomial outcomes.  NNloglik is a non-negative binomial likelihood maximization using the BFGS quasi-Newton optimization method. NN* methods are normalized so weights sum to one. CC_LS uses Goldfarb and Idnani's quadratic programming algorithm to calculate the best convex combination of weights to minimize the squared error loss. CC_nloglik calculates the convex combination of weights that minimize the negative binomial log likelihood on the logistic scale using the sequential quadratic programming algorithm.  AUC, which only works for binary outcomes, uses the Nelder-Mead method via the optim function to minimize rank loss (equivalent to maximizing AUC).
-    *  New: Deprecated. `lossFunction` and `metalearner` now preferred way of specifying these objects. If specified, `computePred` is used as the `metalearner` and `computeCoef` can be used in a kludgy way to get at the loss. This is of course inefficient, so we need to think about this one carefully.
+    *  New: **Deprecated**. `lossFunction` and `metalearner` now preferred way of specifying these objects. If specified, `computePred` is used as the `metalearner` and `computeCoef` can be used in a kludgy way to get at the loss. This is of course inefficient, so we need to think about this one carefully.
 *  **id**
     *  Current: Optional cluster identification variable. For the cross-validation splits, `id` forces observations in the same cluster to be in the same validation fold. `id` is passed to the prediction and screening algorithms in SL.library, but be sure to check the individual wrappers as many of them ignore the information.
-    *  New: Unchanged
+    *  New:  **Deprecated**. Prefer `data` object and specification of which column contains the ids. If specified, a data.table is constructed using this and other arguments.
 *  **obsWeights**
     *  Current: Optional observation weights variable. As with `id` above, `obsWeights` is passed to the prediction and screening algorithms, but many of the built in wrappers ignore (or can't use) the information. If you are using observation weights, make sure the library you specify uses the information.
-    *  New: Unchanged
+    *  New:  **Deprecated**. Prefer `data` object and specification of which column contains the weights. If specified, a data.table is constructed using this and other arguments.
 *  **control**
     *  Current: A list of parameters to control the estimation process. Parameters include `saveFitLibrary` and `trimLogit`. See `\link{SuperLearner.control`` for details.
-    *  New: Add a new parameter, `saveSplitFits` to indicate that split specific fits should be saved.
+    *  New: Add two new parameters, `saveSplitFits` to indicate that split specific fits should be saved and `finalRefit` to indicate whether a final refit is done on the full dataset. Error if both are `false`.
 *  **cvControl**
     *  Current: A list of parameters to control the cross-validation process. Parameters include `V`, `stratifyCV`, `shuffle` and `validRows`. See `SuperLearner.CV.control` for details.
-    *  New: Deprecated. Prefer an origami `fold` vector. If specified, attempt to create a `fold` vector from cvControl specification.
+    *  New: **Deprecated**. Prefer an origami `fold` vector. If specified, attempt to create a `fold` vector from cvControl specification.
 *  **env**
     *  Current: Environment containing the learner functions. Defaults to the calling environment.
     *  New: Unchanged 
 
 **New SL arguments**
-
+*  **data**: A data.table containing the outcome, covariates, ids, and weights. Error if both this and any of `Y`, `X`, `obsWeights`, and `id` are specified.
+*  **yVar**: A character indicating which column in `data` is the outcome
+*  **xVars**: A character vector indicating which columns in `data` are the covariates
+*  **idVar**: A character indicating which column in `data` contains the ids
+*  **weightVar**: A character indicating which column in `data` contains the weights
 *  **fitType**: either `'regression'` or `'classification'`. Error if both this and `family` are specified.
 *  **lossFunction**: a function taking an observed and predicted Y and returning a loss value. Should be vectorized. Possibly support for `obsWeights` although this could be included in the step of taking the mean (i.e. get the risk from the individual loss values. Error if both this and `method` are specified.
 *  **metaLearner**: takes a matrix of predicted values and a coefficient vector (or whatever is needed for the combination) and generates the combined prediction Error if both this and `method` are specified.
 * **folds**: An origami fold vector (each fold is a list with `training`, `validation`, and `fold_index`. Error if both this and `cvControl` are specified.
+* **cvFun**: A custom function to control what is done for each CV fold. This is useful, for example, to generate Y in the case of a splitSpecific SL.
 
 ## Algorithm
 
