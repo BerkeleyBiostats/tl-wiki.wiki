@@ -10,6 +10,9 @@ Currently each TMLE package has its own user interface. `varImpact` goes a long 
 
 * Preprocessing code to handle things like missing variables. Some of this can be borrowed from `varImpact`
 * Ability to specify `npsem` object specifying the relationship between the variables and the role of each variable (covariate/treatment/censoring/outcome).
+* Specify DAG and parameters
+* Data cleanup
+* Diagnostics (Propsensity score distribution, selected SL combination, predictive performance, TMLE convergence)
 
 # Design
 
